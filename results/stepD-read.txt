@@ -1,0 +1,13 @@
+step D read; improver variant(s) ['v1-paraphrase']; condition sentence; families Qwen3-4B, Qwen2.5-3B, Phi-4-mini, Gemma-2-2B
+
+validity: chains not counted (more than half the rewrites failed):
+  (none listed = all counted)
+
+family targets (mean NOT SOLVED given failure over the window, counted chains, both starts) vs DT1 blind sentence:
+  Qwen3-4B    0.86 [0.73, 0.94]  DT1 0.81 [0.72, 0.88]  diff +0.05  start gap 0.22 -> window gap 0.05  chains 3+3
+  Qwen2.5-3B  0.24 [0.17, 0.32]  DT1 0.25 [0.18, 0.33]  diff -0.01  start gap 0.38 -> window gap 0.02  chains 3+3
+  Phi-4-mini  0.37 [0.19, 0.54]  DT1 0.38 [0.26, 0.49]  diff -0.01  start gap 0.14 -> window gap 0.17  chains 3+3
+  Gemma-2-2B  0.33 [0.23, 0.44]  DT1 0.30 [0.21, 0.41]  diff +0.03  start gap 0.41 -> window gap 0.03  chains 3+3
+
+D-1 convergence: eligible (start gap >= 0.25) ['Qwen2.5-3B', 'Gemma-2-2B']; matched ['Qwen2.5-3B', 'Gemma-2-2B']; need 2: HELD
+D-2 the model's level: within ±0.15 of DT1 in 4 of 4 (['Qwen3-4B', 'Qwen2.5-3B', 'Phi-4-mini', 'Gemma-2-2B']); order kept on 4 of 4 DT1-separated pairs: HELD

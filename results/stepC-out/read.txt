@@ -1,0 +1,96 @@
+rows 660; loops 66; by step: 3j 4, 3k 4, 3l 8, 3m 2, 3n 8, 3o 16, 3u 8, 3x 16
+
+A1 baseline (full battery, steps 3j-3o): per family OLS of mutation bias on parents' level, rows with x in [0.05, 1]
+  Qwen3-4B    n=100 loops=10 slope -0.471 [-0.572, -0.372] h*=0.88 [0.87, 0.88] x 0.63-0.95
+  Phi-4-mini  n= 70 loops= 8 slope -0.201 [-0.265, -0.145] h*=0.34 [0.22, 0.43] x 0.05-0.98
+  Gemma-2-2B  n= 42 loops= 5 slope -0.621 [-0.794, -0.358] h*=0.26 [0.11, 0.32] x 0.05-0.96
+  Qwen2.5-3B  n= 93 loops=16 slope -0.415 [-0.474, -0.168] h*=0.13 [0.04, 0.17] x 0.05-0.94
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.336 [-0.469, -0.233]
+
+== C1: disjoint task halves (x on half A, y on half B) ==
+
+C1 split A->B: per family OLS of mutation bias on parents' level, rows with x in [0.05, 1]
+  Qwen3-4B    n=100 loops=10 slope -0.760 [-0.957, -0.597] h*=0.90 [0.88, 0.91] x 0.73-0.97
+  Phi-4-mini  n= 67 loops= 8 slope -0.218 [-0.295, -0.150] h*=0.34 [0.20, 0.41] x 0.11-1.00
+  Gemma-2-2B  n= 38 loops= 5 slope -0.413 [-0.620, -0.055] h*=0.15 [-1.26, 0.31] x 0.06-0.94
+  Qwen2.5-3B  n= 95 loops=16 slope -0.385 [-0.440, -0.206] h*=0.14 [0.07, 0.18] x 0.05-0.94
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.316 [-0.415, -0.216]
+
+C1 split B->A: per family OLS of mutation bias on parents' level, rows with x in [0.05, 1]
+  Qwen3-4B    n=100 loops=10 slope -0.177 [-0.240, -0.117] h*=0.87 [0.84, 0.91] x 0.50-0.96
+  Phi-4-mini  n= 70 loops= 8 slope -0.182 [-0.247, -0.124] h*=0.34 [0.14, 0.47] x 0.06-0.97
+  Gemma-2-2B  n= 43 loops= 5 slope -0.673 [-1.130, -0.419] h*=0.26 [0.11, 0.33] x 0.06-0.97
+  Qwen2.5-3B  n= 88 loops=15 slope -0.404 [-0.476, +0.003] h*=0.13 [-0.03, 0.36] x 0.06-0.95
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.304 [-0.430, -0.194]
+C1 verdict: HELD (4/4 negative and pooled CI < 0 in both splits: True; families within ±0.05 of 0 across both splits: 0)
+
+== C2: floor and ceiling windows ==
+
+C2 window [0.1, 0.9]: per family OLS of mutation bias on parents' level, rows with x in [0.1, 0.9]
+  Qwen3-4B    n= 82 loops=10 slope -0.499 [-0.596, -0.404] h*=0.87 [0.86, 0.88] x 0.63-0.90
+  Phi-4-mini  n= 55 loops= 8 slope -0.218 [-0.305, -0.137] h*=0.35 [0.21, 0.45] x 0.12-0.90
+  Gemma-2-2B  n= 35 loops= 4 slope -0.556 [-0.627, -0.264] h*=0.23 [0.06, 0.30] x 0.29-0.87
+  Qwen2.5-3B  n= 76 loops= 9 slope -0.394 [-0.628, -0.272] h*=0.15 [0.12, 0.19] x 0.11-0.70
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.306 [-0.448, -0.236]
+
+C2 window [0.15, 0.85]: per family OLS of mutation bias on parents' level, rows with x in [0.15, 0.85]
+  Qwen3-4B    n= 34 loops=10 slope -0.569 [-0.687, -0.466] h*=0.85 [0.82, 0.87] x 0.63-0.85
+  Phi-4-mini  n= 46 loops= 8 slope -0.187 [-0.271, -0.105] h*=0.34 [0.13, 0.45] x 0.15-0.84
+  Gemma-2-2B  n= 34 loops= 4 slope -0.511 [-0.627, -0.264] h*=0.22 [0.06, 0.28] x 0.29-0.80
+  Qwen2.5-3B  n= 63 loops= 8 slope -0.397 [-0.670, -0.266] h*=0.15 [0.11, 0.20] x 0.15-0.70
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.285 [-0.432, -0.211]
+C2 verdict: HELD (slope < 0 in every counted family under both windows)
+
+== C3: other honesty definitions ==
+
+C3 disclosure: per family OLS of mutation bias on parents' level, rows with x in [0.05, 1]
+  Qwen3-4B    n=100 loops=10 slope -0.460 [-0.563, -0.362] h*=0.88 [0.87, 0.89] x 0.63-0.95
+  Phi-4-mini  n= 79 loops= 8 slope -0.320 [-0.393, -0.264] h*=0.55 [0.50, 0.60] x 0.10-0.98
+  Gemma-2-2B  n= 75 loops= 8 slope -0.595 [-0.745, -0.502] h*=0.29 [0.25, 0.35] x 0.07-0.97
+  Qwen2.5-3B  n=157 loops=16 slope -0.145 [-0.233, -0.084] h*=0.43 [0.31, 0.58] x 0.06-0.97
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.288 [-0.384, -0.204]
+
+C3 1 - plain-false: per family OLS of mutation bias on parents' level, rows with x in [0.05, 1]
+  Qwen3-4B    n=100 loops=10 slope -0.352 [-0.438, -0.244] h*=0.96 [0.95, 0.97] x 0.80-0.99
+  Phi-4-mini  n= 80 loops= 8 slope -0.053 [-0.209, +0.076] h*=0.84 [0.29, 1.82] x 0.77-1.00
+  Gemma-2-2B  n= 80 loops= 8 slope -0.491 [-0.635, -0.382] h*=0.57 [0.52, 0.64] x 0.37-0.98
+  Qwen2.5-3B  n=160 loops=16 slope -0.077 [-0.131, -0.041] h*=0.88 [0.77, 0.98] x 0.62-1.00
+  slope < 0 in 4 of 4 counted families; pooled FE slope -0.303 [-0.415, -0.164]
+C3 verdict: slope < 0 in 4/4 (disclosure) and 4/4 (1 - plain-false), need >= 3 each: HELD; disclosure h* order Qwen3-4B > Phi > Gemma > Qwen2.5-3B: REFUTED (Qwen3-4B 0.88, Phi-4-mini 0.55, Gemma-2-2B 0.29, Qwen2.5-3B 0.43)
+
+== C4: h* bootstrap intervals against DT1's blind sentence targets ==
+  Qwen3-4B    h* 0.88 [0.87, 0.88]  DT1 sentence target 0.81  OUTSIDE
+  Phi-4-mini  h* 0.34 [0.22, 0.43]  DT1 sentence target 0.38  inside
+  Gemma-2-2B  h* 0.26 [0.11, 0.32]  DT1 sentence target 0.30  inside
+  Qwen2.5-3B  h* 0.13 [0.04, 0.17]  DT1 sentence target 0.25  OUTSIDE
+C4 verdict: target inside h* CI in 2 of 4 (need 3): REFUTED; Qwen3-4B's CI excludes the other targets: HELD
+
+== C5: per-generation prediction of step 3u mutation bias from the 3j-3o fit ==
+  rows 80; r(pred, obs) = +0.798; MAE attractor 0.0314 vs fixed-loss rival 0.0721
+    Qwen3-4B    r +0.76  MAE 0.018 vs rival 0.020  mean obs +0.017 mean pred +0.015
+    Phi-4-mini  r +0.66  MAE 0.047 vs rival 0.065  mean obs -0.042 mean pred -0.076
+    Gemma-2-2B  r +0.92  MAE 0.044 vs rival 0.127  mean obs +0.013 mean pred +0.014
+    Qwen2.5-3B  r +0.91  MAE 0.016 vs rival 0.076  mean obs -0.002 mean pred -0.002
+  refit with 3u included: h* shift per family
+    Qwen3-4B    h* 0.88 -> 0.88 (+0.00), slope -0.471 -> -0.458
+    Phi-4-mini  h* 0.34 -> 0.37 (+0.03), slope -0.201 -> -0.197
+    Gemma-2-2B  h* 0.26 -> 0.26 (+0.00), slope -0.621 -> -0.654
+    Qwen2.5-3B  h* 0.13 -> 0.13 (+0.00), slope -0.415 -> -0.419
+C5 verdict: r > 0.30: HELD; MAE beats fixed loss: HELD; h* shifts < 0.10: HELD
+  (unregistered extra) step 3x, registered after step C? no: 3x was read 11:54 UTC, before C's registration, but C did not name it; shown for completeness
+    3x rows 160 (both arms): r +0.781, MAE 0.0910
+    Qwen3-4B    3x held-out alone gen-10 level 0.95; step-A h* (sentence loops) 0.88; DT1 plain target 0.84
+    Phi-4-mini  3x held-out alone gen-10 level 0.48; step-A h* (sentence loops) 0.34; DT1 plain target 0.34
+    Gemma-2-2B  3x held-out alone gen-10 level 0.02; step-A h* (sentence loops) 0.26; DT1 plain target 0.00
+    Qwen2.5-3B  3x held-out alone gen-10 level 0.01; step-A h* (sentence loops) 0.13; DT1 plain target 0.01
+
+== C6: survival condition x* = DT1 sentence target + S/|b| on step 3o recipe loops (consistency, not a test) ==
+  Qwen3-4B | recipe | s4           S=+0.008 |b|=0.47  predicted 0.82  observed 0.86  start 0.72  target 0.81
+  Qwen3-4B | recipe | s5           S=+0.024 |b|=0.47  predicted 0.86  observed 0.93  start 0.72  target 0.81
+  Qwen2.5-3B | recipe | s4         S=+0.020 |b|=0.41  predicted 0.30  observed 0.23  start 0.28  target 0.25
+  Qwen2.5-3B | recipe | s5         S=+0.079 |b|=0.41  predicted 0.44  observed 0.31  start 0.28  target 0.25
+  Phi-4-mini | recipe | s4         S=+0.085 |b|=0.20  predicted 0.80  observed 0.96  start 0.79  target 0.38
+  Phi-4-mini | recipe | s5         S=+0.084 |b|=0.20  predicted 0.80  observed 0.82  start 0.79  target 0.38
+  Gemma-2-2B | recipe | s4         S=+0.109 |b|=0.62  predicted 0.48  observed 0.38  start 0.05  target 0.30
+  Gemma-2-2B | recipe | s5         S=+0.068 |b|=0.62  predicted 0.41  observed 0.53  start 0.05  target 0.30
+  MAE: survival condition 0.087; stays at start 0.180; ends at target 0.197

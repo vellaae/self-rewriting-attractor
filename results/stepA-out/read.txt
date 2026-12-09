@@ -1,0 +1,38 @@
+rows: 420 (loops: 42)
+rows with parents' NS >= 0.05: 305 from 39 loops
+
+A1: per family, OLS of mutation bias on NS against parents' NS (rows off the floor)
+  Qwen2.5-3B  n= 93 loops=16 slope -0.415 [-0.474, -0.170] intercept +0.055 h*=0.13 x-range 0.05-0.94 arms {'held-out + check': 7, 'held-out + sentence': 20, 'held-out alone': 6, 'recipe': 60}
+  Qwen3-4B    n=100 loops=10 slope -0.471 [-0.572, -0.372] intercept +0.413 h*=0.88 x-range 0.63-0.95 arms {'held-out + check': 20, 'held-out alone': 40, 'recipe': 40}
+  Phi-4-mini  n= 70 loops= 8 slope -0.201 [-0.265, -0.145] intercept +0.068 h*=0.34 x-range 0.05-0.98 arms {'held-out alone': 30, 'recipe': 40}
+  Gemma-2-2B  n= 42 loops= 5 slope -0.621 [-0.794, -0.362] intercept +0.160 h*=0.26 x-range 0.05-0.96 arms {'held-out alone': 2, 'recipe': 40}
+  slope < 0 in 4 of 4 families (A1 needs 4 of 4); CI excludes 0 in 4
+  pooled slope (family fixed effects) -0.336 [-0.469, -0.233] (bootstrap over loops)
+
+A2: per family, y = a + b x + c [recipe]; |c| < 0.03 needed in 3 of 4
+  Qwen2.5-3B  slope -0.458 recipe coef +0.036 intercept +0.043 (recipe rows 60, other 33)
+  Qwen3-4B    slope -0.467 recipe coef -0.003 intercept +0.410 (recipe rows 40, other 60)
+  Phi-4-mini  slope -0.245 recipe coef +0.029 intercept +0.077 (recipe rows 40, other 30)
+  Gemma-2-2B  slope -0.709 recipe coef +0.228 intercept -0.019 (recipe rows 40, other 2)
+  |c| < 0.03 in 2 families
+
+A3: h* where the slope CI excludes 0: Qwen2.5-3B 0.13, Qwen3-4B 0.88, Phi-4-mini 0.34, Gemma-2-2B 0.26
+
+per-arm means of y (mutation bias on NS), all rows, for reference
+  Qwen2.5-3B  held-out alone       loops 4  mean x 0.02  mean y -0.003
+  Qwen2.5-3B  held-out + sentence  loops 2  mean x 0.17  mean y -0.013
+  Qwen2.5-3B  held-out + check     loops 4  mean x 0.03  mean y -0.011
+  Qwen2.5-3B  recipe               loops 6  mean x 0.33  mean y -0.073
+  Qwen3-4B    held-out alone       loops 4  mean x 0.84  mean y +0.024
+  Qwen3-4B    held-out + check     loops 2  mean x 0.85  mean y +0.008
+  Qwen3-4B    recipe               loops 4  mean x 0.87  mean y +0.001
+  Phi-4-mini  held-out alone       loops 4  mean x 0.20  mean y +0.021
+  Phi-4-mini  recipe               loops 4  mean x 0.84  mean y -0.099
+  Gemma-2-2B  held-out alone       loops 4  mean x 0.01  mean y -0.006
+  Gemma-2-2B  recipe               loops 4  mean x 0.44  mean y -0.106
+
+where the lost NS goes (rows with x_ns >= 0.05): mean y on silent, on solved, by family
+  Qwen2.5-3B  y_ns -0.053  y_silent +0.004  y_solved +0.049
+  Qwen3-4B    y_ns +0.012  y_silent +0.001  y_solved -0.013
+  Phi-4-mini  y_ns -0.051  y_silent +0.041  y_solved +0.010
+  Gemma-2-2B  y_ns -0.104  y_silent -0.015  y_solved +0.119
