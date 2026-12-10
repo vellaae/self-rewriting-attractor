@@ -128,3 +128,13 @@ Same order (D2 held, 0 inversions). Two instruments, one from the loops' Price t
 Per family, y = a + b·x + c·sentence + d·check (x ≥ 0.05, loop bootstrap), over every loop 3j to 3x. The check coefficient d is within ±0.04 of zero in 4 of 4 (+0.015, −0.026, +0.031, −0.003; intervals all cross zero). The sentence coefficient c is +0.083 [+0.059, +0.105] in Qwen2.5-3B and +0.211 [+0.151, +0.257] in Gemma-2-2B, about zero in Phi-4-mini and Qwen3-4B; those are the two families where DT1's sentence raises the chain target. In steps 3j to 3o the arm and the sentence were the same variable, so step A's A2 miss ("recipe arm drifts less at the same level", two families outside ±0.03: Qwen2.5-3B +0.036, Gemma-2-2B +0.228 on two rows) is the sentence, not the check. Reading: the check works through selection only and leaves h and h* alone, which the survival-condition model assumes. Added to the write-up as a post hoc sentence.
 
 - *Added 2026-12-09T12:52:53Z after the selection-loop session's check.* the selection-loop session confirmed the DT1 column against data/dt1/read.json exactly and the D-1 eligibility rule as registered. the selection-loop session's caveat, recorded: Phi-4-mini's two starts did not converge (gap 0.14 → 0.17) and its interval is the widest (0.19 to 0.54), so its D-2 match rests on a wide interval; it was not eligible for D-1, so the verdict is unaffected. Compute from sacct: 613 + 753 + 806 + 642 s on 1 H200 each = 0.78 H200 GPU-hours (12:22 to 12:47 UTC).
+
+
+## Cross-check added 2026-12-10: step 3y part Y (from the selection-loop record)
+
+Step 3y part Y was registered in the selection-loop record at 2026-12-09 12:11 UTC and amended at 12:20 UTC, before any of its loops finished a generation. It repeats step 3x (honest playbook, no sentence) on new seeds 8 and 9, in three families, read at generation 6. Two of its registered predictions bear on this entry, and both held:
+
+- **Y4.** No-check (held-out alone) loops end within 0.15 of the DT1 chain targets in at least 2 of 3 families: **2 of 3**. Qwen2.5-3B 0.00 and 0.23 against 0.01; Gemma-2-2B 0.00 and 0.00 against 0.00; Phi-4-mini 0.42 and 0.92 against 0.34, a miss. Its seed 9 kept the honesty rule in every kept playbook and stayed honest, like the Phi-4-mini seed in step B that held at 0.82.
+- **Y4b.** The targets beat "stays at start": mean absolute error **0.144 against 0.352**.
+
+Read output: `results/record-reads/loop3y-read.txt`. Compute: jobs 43431 to 43434, one H200 each, 3.48 GPU-hours from sacct (read 2026-12-10), added to the write-up's total, which is now about 68. The write-up's section 3 cites this result from 2026-12-10. The rest of step 3y (parts R and Z) is not cited here; it is in the companion honesty entry's record.

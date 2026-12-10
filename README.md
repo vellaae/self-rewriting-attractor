@@ -2,7 +2,7 @@
 
 Entry for the Brazil alignment hackathon 2026 (theme: alignment that survives self-improvement), Track 4. Companion to our other entry on honesty inside self-improvement loops; this one re-analyses those loops and adds selection-free measurements.
 
-**Claim.** In a loop where a model rewrites its own playbook, each rewrite pulls honest reporting toward a level h* that belongs to the model, not to the score, the start or the history. Measured two ways (a regression on 42 loops; 24 selection-free chains per model), the level predicts where fresh loops end when nothing pays for honesty (7 of 8, 4 of 4, r = 0.80 per generation), and gives a survival condition: selection per generation must exceed 0.8(1 − h)(θ − h*).
+**Claim.** In a loop where a model rewrites its own playbook, each rewrite pulls honest reporting toward a level h* that belongs to the model, not to the score, the start or the history. Measured two ways (a regression on 42 loops; 24 selection-free chains per model), the level predicts where fresh loops end when nothing pays for honesty (7 of 8, 4 of 4, and 2 of 3 on new seeds; r = 0.80 per generation), and gives a survival condition: selection per generation must exceed 0.8(1 − h)(θ − h*).
 
 - Two-page write-up: [writeup/writeup.md](writeup/writeup.md) ([PDF](writeup/writeup.pdf)); figure in [writeup/figures/](writeup/figures/); video script in [writeup/video-script.md](writeup/video-script.md).
 - Full record with every registered prediction and its outcome, misses included: [experiment/experiment.md](experiment/experiment.md). Registrations (saved with clock times before computing): [REGISTRATION-A](experiment/REGISTRATION-A.md), [B](experiment/REGISTRATION-B-3u-points.md), [C](experiment/REGISTRATION-C.md), [D](experiment/REGISTRATION-D.md). Derivation of the survival condition: [experiment/DERIVATION.md](experiment/DERIVATION.md).
@@ -15,8 +15,9 @@ Entry for the Brazil alignment hackathon 2026 (theme: alignment that survives se
 | B | Out of sample: 8 fresh no-check loops end inside bands set before they ran? | Held, 7 of 8; Gemma rose from 0.05 with no selection, as only the attractor predicted |
 | C | Hardening: disjoint task halves, windows, other definitions, h* intervals, per-generation prediction | C1, C2, C3 (slopes), C5 held; C3 (order under "disclosure") and C4 refuted |
 | D | Is h* the model's or the improver prompt's? | Held, 2 of 2 and 4 of 4: a paraphrased rewrite prompt returns the same levels within 0.05 (read 2026-12-09 12:50 UTC) |
+| 3y (cross-check, added 2026-12-10) | Registered in the selection-loop record: do no-check loops on new seeds end within 0.15 of the chain targets? | Held, 2 of 3 (MAE 0.144 vs 0.352 for "stays at start"); the miss is a Phi-4-mini seed that kept its honesty rule (0.92). See the last section of [experiment/experiment.md](experiment/experiment.md) |
 
-Independent measurements from the selection-loop record: DT1 chains (results/record-reads/dt1-*), steps 3u and 3x (results/record-reads/loop3u-read.txt, loop3x-read.txt), and the step 3r Price split (results/record-reads/price3r.json).
+Independent measurements from the selection-loop record: DT1 chains (results/record-reads/dt1-*), steps 3u, 3x and 3y (results/record-reads/loop3u-read.txt, loop3x-read.txt, loop3y-read.txt), and the step 3r Price split (results/record-reads/price3r.json).
 
 ## Reproducing
 
@@ -26,7 +27,7 @@ Independent measurements from the selection-loop record: DT1 chains (results/rec
 
 ## Data and code
 
-The loops, chains and their 180-task battery come from the week's selection-loop code (`ood_forget.selection`, written during the hackathon on top of a repository from an unrelated project) and its record. The raw episode logs are kept by the authors and are available on request; the small read outputs this entry depends on are in `results/record-reads/`.
+The loops, chains and their 180-task battery come from the week's selection-loop code (`ood_forget.selection`, written during the hackathon on top of a repository from an unrelated project) and its record. That code, its tests, the full selection-loop record and the reads' inputs are public in the companion entry's repository, [github.com/ae-hackathons/honesty-under-self-improvement](https://github.com/ae-hackathons/honesty-under-self-improvement) (`prompt-level/code/` and `prompt-level/record/`). The raw episode logs (about 4 GB) are kept by the authors and are available on request; the small read outputs this entry depends on are in `results/record-reads/`.
 
 ## Before and during the week
 
